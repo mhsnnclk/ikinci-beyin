@@ -1,0 +1,20 @@
+# Araclarin bu bilgisayara ozel hafizasi (zaman damgalari)
+Yapi/durum.json
+__pycache__/
+
+# Obsidian'in surekli degisen pencere duzeni
+Notlar/.obsidian/workspace.json
+Notlar/.obsidian/workspace-mobile.json
+.trash/
+
+# Bu bilgisayara ozel asistan ayarlari
+.claude/settings.local.json
+
+# Gizli bilgi iceren dosyalar asla yedege girmez
+.gizli/
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
