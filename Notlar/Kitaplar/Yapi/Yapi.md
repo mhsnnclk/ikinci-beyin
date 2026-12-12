@@ -54,6 +54,7 @@ Analoji: uçağın teknik kayıt defteri. Fark edilen yazılır; her kayıt bir 
 - Bekleyen (işi etkilemiyor): deftere yazılır, işe devam edilir; iş bitiminde panoda görünür.
 - Her kayıt üç karardan biriyle kapanır: çözüldü, tarihe bağlandı, bilerek bırakıldı (nedeniyle). Tavan yedi kayıt.
 - Pano iki listedir: askıdakiler ve yapılacaklar. Yapılacaklar ayrı tutulmaz, [[Durum]]'dan okunur. Panoyu araç üretir, asistan aynen ekler.
+- Öncelik listede: sıradaki iş panodan seçilir; yeni iş listeyi kapatmanın önüne geçmez (liste şişmesin, birikmesin). Kullanıcıyı ya da bir tarihi bekleyen madde kapatılamaz; açılışta hatırlatılır.
 - Her mesajın sonunda tek satır; tam pano iş bitiminde, açılışta, kapanışta ve kullanıcı "pano" deyince.
 
 ## Günlük, karar, ölçüm

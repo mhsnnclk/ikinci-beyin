@@ -33,6 +33,7 @@ Kökte `KURULUM.md` duruyorsa yapı henüz kurulmamıştır: başka hiçbir şey
 - Düzeltme o işe uygulanır. Aynı düzeltme ikinci kez gelirse: `python Yapi/olc.py tekrar "<konu>"` ve kitabı o an düzelt.
 - Kitaptaki satır belirsizse tahmin etme: arşivde aslına bak.
 - Fark edip o an çözemediğin her şeyi yaz: `python Yapi/aski.py ekle "<konu>"`. Devam etmek işi yanlış ya da boşa çıkaracaksa işi durdur, tek soru sor.
+- Öncelik listede: sıradaki işi panodan seç (askıda ve yapılacak); yeni iş listeyi kapatmanın önüne geçmez. Kullanıcı yeni iş isterse bekleyeni tek satırla söyle, tek soru sor; birkaç dakikalık küçük iş sorulmadan yapılır.
 - Her mesajın sonuna `python Yapi/pano.py --kisa` çıktısını, iş bitiminde ve "pano" denince `python Yapi/pano.py` çıktısını aynen ekle.
 
 ## Sınırlar

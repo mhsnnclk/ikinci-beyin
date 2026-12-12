@@ -21,5 +21,6 @@ subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__f
 print("\n--- SANA KALAN ---")
 if kod:
     print("KIRMIZI var: once onu duzelt, kullaniciya tek satirla soyle, sonra ise gec.")
+print("Oncelik listede: siradaki adimi panodan oner (askida ve yapilacak); yeni is listeyi kapatmanin onune gecmez.")
 print("Kullaniciya 3-4 satir: saglik, nerede kaldik, siradaki adim. Kitap ancak is gelince acilir (AGENTS.md, Harita).")
 sys.exit(0)
