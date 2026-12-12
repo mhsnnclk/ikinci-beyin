@@ -49,8 +49,12 @@ print("\n--- 3. SAGLIK ---")
 erken_uyari.yazdir()
 
 bugun = simdi().strftime("%Y-%m-%d")
+print("\n--- PANO (kapanis mesajina aynen ekle) ---")
+sys.stdout.flush()
+subprocess.run([sys.executable, os.path.join(YAPI, "pano.py")])
 print(f"""
 --- SANA KALAN (sirayla) ---
+0. Bugun fark edip soylemedigin ne var? Her biri icin: python Yapi/aski.py ekle "<konu>". Yoksa "yok" de; bu adim atlanmaz.
 1. Notlar/Durum.md: biten isi sil, siradakini yaz (en cok {erken_uyari.DURUM_SATIR} satir).
 2. Notlar/Kayitlar/Gunluk/{bugun}.md: en cok {erken_uyari.GUNLUK_SATIR} satir; yalnizca biten is ve acik kalan. Hikaye yazma (arsivde).
 3. KIRMIZI varsa simdi duzelt. Derin denetimde DUZELT varsa duzelt, SOR varsa kullaniciya tek listeyle sor.

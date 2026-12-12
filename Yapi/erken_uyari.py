@@ -2,7 +2,7 @@
 
 Kullanim: python Yapi/erken_uyari.py     (cikis 1: KIRMIZI var)
 KIRMIZI: bugun duzeltilebilen yapisal sorun; is bekler.  SARI: egilim; is durmaz, kullaniciya soylenir.
-Gostergeler (en cok sekiz; yenisi girerse biri cikar): Yuk, Harita, Emanet, Hiz, Kalite, Iletisim.
+Gostergeler (en cok sekiz; yenisi girerse biri cikar): Yuk, Harita, Emanet, Hiz, Kalite, Iletisim, Aski.
 Kendi isine ozel gosterge eklemek icin asagiya bir islev yaz ve GOSTERGELER listesine koy.
 Tavanlar tek yerde, asagida. Kullaniciyla birlikte degisir (Notlar/Kitaplar/Yapi/Yapi.md).
 """
@@ -162,7 +162,12 @@ def iletisim():
     return [], []
 
 
-GOSTERGELER = (("Yuk", yuk), ("Harita", harita), ("Emanet", emanet), ("Hiz", hiz), ("Kalite", kalite), ("Iletisim", iletisim))
+def aski_gostergesi():
+    import aski
+    return [], aski.bekleyen_uyarilar()
+
+
+GOSTERGELER = (("Yuk", yuk), ("Harita", harita), ("Emanet", emanet), ("Hiz", hiz), ("Kalite", kalite), ("Iletisim", iletisim), ("Aski", aski_gostergesi))
 
 
 def olc():

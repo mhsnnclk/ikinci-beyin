@@ -10,6 +10,8 @@ Düz Python, ek kurulum yok; her model ve uygulama aynı komutu çalıştırır.
 | `python Yapi/erken_uyari.py` | Yalnızca göstergeler; kırmızı varsa çıkış 1 |
 | `python Yapi/olc.py basla\|bitir <iş>` · `onay <iş> <N>` · `tekrar "<konu>"` | Süre, kaçıncı denemede onay, ikinci kez söylenen düzeltme |
 | `python Yapi/yedek.py "<mesaj>"` | Kaydeder; gizli bilgi izine, büyük dosyaya ve deponun özel olduğuna bakar; gönderir |
+| `python Yapi/aski.py ekle "<konu>"` · `liste` · `kapat <no> ...` · `tarih <no> <gün>` | Askı defteri: fark edilen ama o an çözülmeyenler |
+| `python Yapi/pano.py` (`--kisa`) | Mesaj sonu panosu: askıdakiler ve yapılacaklar |
 | `python Yapi/sohbet_dok.py` | Konuşmaların dökümü `Arsiv/Sohbetler/` içine (kapanış kendisi çağırır) |
 | `python Yapi/kapanis.py` (`--derin`) | Döküm, geçici klasör temizliği, sağlık; `--derin` haftada bir `derin.py`'yi de çalıştırır |
 | `python Yapi/derin.py` | Kırık dosya atfı, büyük dosya, gizli bilgi izi, depo görünürlüğü, uzun süredir dokunulmayan kitap |

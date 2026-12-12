@@ -24,6 +24,8 @@ Analoji: doktor ve hasta dosyaları. Doktor her sabah on bin dosyayı okumaz; ka
 2. Her listenin tavanı vardır. Taşan bölünür.
 3. Kırmızıda önce onarım, sonra iş.
 
+**Askı defteri** (`Yapi/aski.py`) kulak arkası edilen şeyler içindir: asistan fark edip o an çözemediğini deftere yazar; her mesajın sonunda sayısını, iş bitiminde listesini görürsün. Her kayıt bir kararla kapanır: çözüldü, tarihe bağlandı ya da bilerek bırakıldı.
+
 **Erken Uyarı Sistemi** (`Yapi/erken_uyari.py`) arabanın gösterge paneli gibidir: sen sormadan yanar. Her açılışta ve kapanışta tavanları, haritayı, yedeği ve süreleri ölçer. Sorun küçükken yakalanır.
 
 ## Kurulum
@@ -81,13 +83,15 @@ Asistan kendisi çalıştırır; elle de çalışır.
 | `python Yapi/olc.py onay <iş> <N>` | İşin kaçıncı denemede onaylandığını kaydeder (Kalite göstergesi) |
 | `python Yapi/olc.py tekrar "<konu>"` | Aynı düzeltmeyi ikinci kez söylediğinde kaydeder |
 | `python Yapi/kapanis.py --derin` | Haftada bir: kırık dosya atfı, büyük dosya, gizli bilgi izi, depo görünürlüğü |
+| `python Yapi/aski.py ekle "<konu>"` | Askı defteri: asistanın fark edip o an çözemediği şeyler kaybolmasın diye |
+| `python Yapi/pano.py` | Mesaj sonu panosu: askıdakiler ve yapılacaklar |
 | `python Yapi/yedek.py "<mesaj>"` | Kaydeder, gizli bilgi izine bakar, depoya gönderir |
 | `python Yapi/bildir.py "<yazı>"` | Telegram'a yazı gönderir (eklenti kuruluysa) |
 
 ## Bilmen gerekenler
 - Tavanlar (40 satır, 20 satır, 32 KB) başlangıç değeridir; `Yapi/erken_uyari.py`'nin başında durur, kendi işine göre ayarlarsın.
 - Sohbet dökümü şimdilik yalnızca Claude Code konuşmalarını alır. Başka uygulamanın kayıt yeri `Yapi/sohbet_dok.py` içindeki listeye eklenir.
-- Altı gösterge hazır gelir: Yük, Harita, Emanet, Hız, Kalite, İletişim. Kendi işine özel gösterge eklemek için `erken_uyari.py`'ye, özel denetim için `derin.py`'ye bir işlev yazman yeter. En çok sekiz gösterge: fazlasına kimse bakmaz.
+- Yedi gösterge hazır gelir: Yük, Harita, Emanet, Hız, Kalite, İletişim, Askı. Kendi işine özel gösterge eklemek için `erken_uyari.py`'ye, özel denetim için `derin.py`'ye bir işlev yazman yeter. En çok sekiz gösterge: fazlasına kimse bakmaz.
 - Asistana söylediğin her şey kural olmaz. Düzeltme o işe uygulanır; aynı şey ikinci kez yaşanırsa kitaba girer.
 
 ## Denenme durumu

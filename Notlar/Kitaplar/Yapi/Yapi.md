@@ -42,10 +42,19 @@ Analoji: arabanın gösterge paneli. Sormadan yanar. Araç: `Yapi/erken_uyari.py
 | Hız (eğilim) | Ölçülen işlerin ve kapanışın süresi | Sarı: nedeni konuşulur |
 | Kalite (eğilim) | Son altı işin kaçıncı denemede onaylandığı | Sarı: nedeni konuşulur |
 | İletişim (eğilim) | Aynı düzeltmenin ikinci kez söylendiği yerler | Sarı: kitap düzeltilir |
+| Askı | Yedi günden uzun bekleyen ya da tarihi geçen kayıt; dolu defter | Sarı: kullanıcıyla karara bağlanır |
 
 - Kırmızı: bugün düzeltilebilen yapısal sorun; iş bekler. Sarı: eğilim; iş durmaz, kullanıcıya söylenir.
 - En çok sekiz gösterge. Yenisi girerse biri çıkar. Her gösterge gerçekten yaşanmış bir sorunu ölçer.
 - Tavanlar ve eşikler `erken_uyari.py`'nin başında, tek yerde. İlk haftalarda gerçek rakamlarla ayarlanır.
+
+## Askı defteri ve pano
+Analoji: uçağın teknik kayıt defteri. Fark edilen yazılır; her kayıt bir kararla kapanır. Araçlar: `Yapi/aski.py`, `Yapi/pano.py`.
+- Durduran (devam edersem iş yanlış ya da boşa çıkar): iş o an durur, kullanıcıya tek soru sorulur.
+- Bekleyen (işi etkilemiyor): deftere yazılır, işe devam edilir; iş bitiminde panoda görünür.
+- Her kayıt üç karardan biriyle kapanır: çözüldü, tarihe bağlandı, bilerek bırakıldı (nedeniyle). Tavan yedi kayıt.
+- Pano iki listedir: askıdakiler ve yapılacaklar. Yapılacaklar ayrı tutulmaz, [[Durum]]'dan okunur. Panoyu araç üretir, asistan aynen ekler.
+- Her mesajın sonunda tek satır; tam pano iş bitiminde, açılışta, kapanışta ve kullanıcı "pano" deyince.
 
 ## Günlük, karar, ölçüm
 - Günlük (`Notlar/Kayitlar/Gunluk/<tarih>.md`): günde en çok 12 satır; yalnızca biten iş ve açık kalan. Hikâye arşivde.
