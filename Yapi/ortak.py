@@ -80,3 +80,26 @@ def git(*arg, zaman=60):
         except subprocess.TimeoutExpired:
             return 124, "zaman asimi"
     return 127, ""
+
+
+GH_ADAYLARI = ["gh", r"C:\Program Files\GitHub CLI\gh.exe"]
+ONAY = os.path.join(YAPI, "depo.onay")  # icinde "ozel" ya da "acik" yazar; kullanici bilerek koyar
+
+
+def depo_gorunurlugu():
+    """Uzak deponun gorunurlugu: 'PRIVATE', 'PUBLIC' ya da None (ogrenilemedi: gh yok, giris yok, GitHub degil)."""
+    for g in GH_ADAYLARI:
+        try:
+            s = subprocess.run([g, "repo", "view", "--json", "visibility", "-q", ".visibility"], capture_output=True,
+                               text=True, encoding="utf-8", errors="replace", timeout=30, cwd=KOK)
+        except FileNotFoundError:
+            continue
+        except subprocess.TimeoutExpired:
+            return None
+        deger = (s.stdout or "").strip().upper()
+        return deger if s.returncode == 0 and deger in ("PRIVATE", "PUBLIC", "INTERNAL") else None
+    return None
+
+
+def depo_onayi():
+    return oku(ONAY).strip().lower()

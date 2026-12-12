@@ -32,7 +32,8 @@ Kökte `KURULUM.md` duruyorsa yapı henüz kurulmamıştır: başka hiçbir şey
 - Kitaptaki satır belirsizse tahmin etme: arşivde aslına bak.
 
 ## Sınırlar
-- Kararlar kullanıcıda: Temel ve yeni kural. Gerisini sormadan yap.
-- Şifre, doğrulama kodu ve ödeme kullanıcıda kalır. Gizli bilgi nota ve yedeğe girmez; depo özel kalır.
-- Yedekte olmayan dosya sorulmadan silinmez.
+- Kararlar kullanıcıda: Temel ve yeni kural. Geri alınabilen küçük işi sormadan yap.
+- Önce sor: silme, taşıma, üzerine yazma, bu klasörün dışına dokunma, dışarı gönderme (yayın, mesaj, ödeme).
+- Şifre, doğrulama kodu ve ödeme kullanıcıda kalır. Gizli bilgi nota ve yedeğe girmez.
+- Depo özel kalır; `Yapi/depo.onay` dosyasını yalnızca kullanıcı yazar.
 - Biten her işten sonra yedek: `python Yapi/yedek.py "<kısa mesaj>"`.

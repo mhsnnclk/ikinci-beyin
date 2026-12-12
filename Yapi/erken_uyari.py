@@ -12,8 +12,8 @@ import os
 import re
 import sys
 
-from ortak import (ARSIV, KAYITLAR, KITAPLAR, KOK, NOTLAR, OLCUM, TEKRAR, csv_oku, dolu_satir, durum_oku, git, oku,
-                   simdi, utf8)
+from ortak import (ARSIV, KAYITLAR, KITAPLAR, KOK, NOTLAR, OLCUM, TEKRAR, csv_oku, depo_gorunurlugu, depo_onayi, dolu_satir,
+                   durum_oku, git, oku, simdi, utf8)
 
 SABIT_SATIR = 40          # AGENTS.md, dolu satir
 DURUM_SATIR = 20          # Notlar/Durum.md, dolu satir
@@ -113,6 +113,8 @@ def emanet():
     _, gizli = git("ls-files", ".gizli", ".env")
     if gizli:
         k.append("gizli dosya yedege girmis: " + gizli.splitlines()[0])
+    if uzak and depo_gorunurlugu() == "PUBLIC" and depo_onayi() != "acik":
+        k.append("uzak depo HERKESE ACIK: notlar ve konusma dokumleri gorunur; depoyu ozel yap")
     d = durum_oku()
     for alan, ad, gun in (("son_dokum", "sohbet dokumu", 3),):
         t = d.get(alan)
