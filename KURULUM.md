@@ -2,7 +2,7 @@
 
 Bu dosya yalnızca ilk sohbette okunur. Adımları sırayla uygula.
 Kurulum boyunca geçerli: kullanıcının hiçbir dosyasını silme, taşıma, üzerine yazma. Yalnızca bu klasörün içine yaz.
-(Tek istisna: 5. adımda bu dosyanın kendisini silersin; bunun izni burada verilmiştir.)
+(İki istisna, izni burada verilmiştir: 3. adımda kullanıcının gösterdiği eski klasörü yalnızca okursun; 7. adımda bu dosyanın kendisini silersin.)
 
 ## 1. Tanış (tek tek sor, cevabı bekle)
 1. Bana (asistana) hangi adı vermek istersin?
@@ -18,8 +18,8 @@ Konuşma dili: kullanıcının sana yazdığı dil.
 - `AGENTS.md`: `<...>` içeren ilk cümleyi cevaplara göre kendi cümlenle yeniden yaz (ekleri düzelt; örnek: "Sen Ada'sın: Deniz'in ajansı Örnek Tasarım'ın ikinci beyni ve Deniz'in akıl hocası."). "selam" ve "görüşürüz" sözlerine asistanın adını ekle.
 - `Notlar/Temel.md`: 3. ve 6. cevabı yaz.
 - 5. cevaptaki her iş için bir bölüm aç: `Notlar/Kitaplar/<Bolum>/<Bolum>.md` (klasör ve dosya adı aynı, Türkçe karaktersiz, boşluksuz).
-  İçine şunu yaz: bu iş nedir (bir cümle) ve "Bu bölümün kitapları" başlığı. Sıfırdan başlıyorsan başlığın altı boş kalır: kitap iş yapıldıkça dolar, şimdiden kural uydurma. Taşıma varsa kitaplar 3. adımda taşınan içerikle açılır ve bu başlığın altına `[[Kitap adı]]` olarak bağlanır.
-- Her bölümü `AGENTS.md`'deki haritaya bir satır olarak ekle.
+  İçine şunu yaz: bu iş nedir (bir cümle) ve "Bu bölümün kitapları" başlığı (altında her kitap bir satır: `[[Kitap adı]]`: ne zaman açılır). Kitap dosyasının adı Türkçe karaktersiz yazılır; boşluk olabilir. Sıfırdan başlıyorsan başlığın altı boş kalır: kitap iş yapıldıkça dolar, şimdiden kural uydurma. Taşıma varsa kitaplar 3. adımda taşınan içerikle açılır ve bu başlığın altına `[[Kitap adı]]` olarak bağlanır.
+- Her bölümü `AGENTS.md`'deki haritaya bir satır olarak ekle. Tavanları `python Yapi/erken_uyari.py` ölçer (boş satır sayılmaz); elle sayma.
 - Yeni kitap `Notlar/Sablonlar/Kitap Sablonu.md`, yeni iş kaydı `Notlar/Sablonlar/Kayit Sablonu.md` kalıbından açılır (kayıtlar `Notlar/Kayitlar/Isler/` içine).
 - `Notlar/Durum.md`: "Odak" ve "Sıradaki" başlıklarına ilk adımı yaz.
 
@@ -40,11 +40,7 @@ Analoji: yeni eve taşınmak. Eski ev boşaltılmaz; eşyalar kopyalanır, yeni 
 ## 4. Dene
 - `python Yapi/erken_uyari.py` çalıştır (komut bulunamazsa `python3`). KIRMIZI varsa düzelt (çoğu, bölüm kitabına bağlanmamış kitaptır).
 
-## 5. Bitir
-- `AGENTS.md`'deki "Kökte `KURULUM.md` duruyorsa..." satırını sil.
-- Bu dosyayı (`KURULUM.md`) sil.
-
-## 6. İsteğe bağlı eklentiler (tek tek sor; "hayır" denirse hiçbir şey kurma)
+## 5. İsteğe bağlı eklentiler (tek tek sor; "hayır" denirse hiçbir şey kurma)
 ### Telegram bildirimi
 Sor: "İş bitince ve ben boşa çıkınca telefonuna Telegram'dan kısa bir yazı göndermemi ister misin? Kendi botun olur, yalnızca sana yazar."
 Evet derse:
@@ -59,11 +55,16 @@ Asla: anahtarı sorma, bir dosyaya ya da nota yazma, `.gizli/` içini okuma.
 ### Obsidian (notları harita olarak görmek)
 Sor: "Notları Obsidian'da bağlantılı harita olarak görmek ister misin?" Evet derse söyle: Obsidian'da kasa olarak bu klasörün içindeki `Notlar` klasörünü aç (kökü değil; büyük dosyalar haritayı yavaşlatır). Sen bir şey kurma.
 
-## 7. Yedek (kullanıcıya anlat, sonra yap)
+## 6. Yedek (kullanıcıya anlat, sonra yap)
 - Açıkça söyle: bu klasör konuşmaların dökümünü ve kişisel notları tutar; yedek deposu ÖZEL (Private) olmalı.
 - Depo henüz yoksa kullanıcıya sor; isterse: `git init -b main`, sonra `gh repo create <ad> --private --source . --remote origin`.
 - `python Yapi/yedek.py "Kurulum"`. Araç, depo herkese açıksa ya da özel olduğunu doğrulayamazsa GÖNDERMEZ ve ne yapılacağını yazar. Bu durumda yazdığını kullanıcıya aynen aktar; yedek yerelde kalır, iş durmaz.
 - `Yapi/depo.onay` dosyasını yalnızca kullanıcı yazar; sen yazma, onun yerine karar verme.
 - `Notlar/Kitaplar/Yapi/Geri Kurma.md`: depo adresini ve yedeğe girmeyen klasörleri (taşımada `.gitignore`'a eklediklerin) yaz.
 - Uygulaman yardımcı (alt ajan) çalıştırabiliyorsa `Notlar/Kitaplar/Yapi/Yardimcilar.md`'deki tabloyu kullandığın modellerin adlarıyla doldur.
+- Onaylanan her iş için: `python Yapi/olc.py onay <tür>-<kısa ad ya da no> <kaçıncı deneme>` (örnek: `teklif-zeynep 3`).
 - Kullanıcıya üç satırla anlat: her sohbet "selam" ile açılır, "görüşürüz" ile kapanır; sağlık satırı her açılışta gelir; kırmızı varsa önce o düzelir.
+
+## 7. Bitir (en son; bundan sonra bu dosya yok)
+- `AGENTS.md`'deki "Kökte `KURULUM.md` duruyorsa..." satırını sil.
+- Bu dosyayı (`KURULUM.md`) sil, sonra bir kez daha: `python Yapi/yedek.py "Kurulum bitti"`.

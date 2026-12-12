@@ -77,6 +77,8 @@ def calistir():
             yazilan += 1
     durum_yaz(son_dokum=simdi().isoformat(timespec="seconds"))
     toplam = len(glob.glob(os.path.join(HEDEF, "*.md")))
+    if not any(glob.glob(d) for d in KAYNAKLAR):
+        print("DOKUM: bu klasorun konusma kaydi bulunamadi (taninan kaynak: Claude Code). Baska uygulama kullaniyorsan kayit yerini KAYNAKLAR listesine ekle.")
     print(f"DOKUM: {yazilan} sohbet guncellendi; arsivde {toplam} sohbet")
 
 
