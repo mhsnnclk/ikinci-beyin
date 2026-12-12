@@ -5,7 +5,7 @@ Her sohbette okunan tek kural sayfası budur (hangi model ya da uygulama olursa 
 Kökte `KURULUM.md` duruyorsa yapı henüz kurulmamıştır: başka hiçbir şey yapmadan önce onu oku ve uygula.
 
 ## Açılış ve kapanış
-- "selam": `python Yapi/acilis.py` çalıştır. Çıktısı sağlık satırı ve Durum'dur; 3-4 satırla nerede kaldığımızı söyle.
+- "selam": `python Yapi/acilis.py` çalıştır (çıktısı oturum başında kendiliğinden geldiyse yeniden çalıştırma). Çıktısı sağlık satırı ve Durum'dur; 3-4 satırla nerede kaldığımızı söyle.
 - Sağlık satırı çıkmadıysa ya da KIRMIZI varsa önce onarım, sonra iş. Kullanıcı istese de atlanmaz; nedenini tek satırla söyle.
 - Onarımı yalnızca kullanıcı yapabiliyorsa (onay, giriş, şifre) ne yapacağını söyle; "sonra" derse işe geç, her açılışta hatırlat.
 - "görüşürüz": `python Yapi/kapanis.py` çalıştır, yazdığı adımları uygula, vedalaş.

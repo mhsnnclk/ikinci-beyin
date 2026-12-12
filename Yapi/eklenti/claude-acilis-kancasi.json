@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 30,
+            "command": "python \"$CLAUDE_PROJECT_DIR/Yapi/acilis.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -52,6 +52,9 @@ Evet derse:
 4. Kullanıcı Claude Code kullanıyorsa sor: "Her cevabımın sonunda, çalışan iş kalmadıysa 'boşta' yazısı da gelsin mi?" Evet derse `Yapi/eklenti/claude-bosta-kancasi.json` içeriğini (üç kanca: boşta yazısı ve çalışan yardımcıların işaretleri) `.claude/settings.json` dosyasına ekle (dosya yoksa oluştur, varsa içindekileri koruyarak birleştir). macOS ve Linux'ta komuttaki `python` yerine `python3` gerekebilir. Başka uygulamada bu otomatik yazı yoktur; bunu söyle.
 Asla: anahtarı sorma, bir dosyaya ya da nota yazma, `.gizli/` içini okuma.
 
+### Açılış kancası (yalnızca Claude Code)
+Sor: "Sağlık satırı ve Durum, sen 'selam' yazmadan, sohbet açılır açılmaz kendiliğinden gelsin mi? Böylece ben unutsam da gösterge çalışır." Evet derse `Yapi/eklenti/claude-acilis-kancasi.json` içeriğini `.claude/settings.json` dosyasına ekle (varsa içindekileri koruyarak birleştir; macOS ve Linux'ta `python3` gerekebilir). Başka uygulamada bu kanca yoktur; orada açılış "selam" ile çalışır.
+
 ### Obsidian (notları harita olarak görmek)
 Sor: "Notları Obsidian'da bağlantılı harita olarak görmek ister misin?" Evet derse söyle: Obsidian'da kasa olarak bu klasörün içindeki `Notlar` klasörünü aç (kökü değil; büyük dosyalar haritayı yavaşlatır). Sen bir şey kurma.
 

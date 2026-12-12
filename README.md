@@ -46,6 +46,7 @@ Bundan sonra her sohbet "selam" ile açılır, "görüşürüz" ile kapanır.
 ## İsteğe bağlı eklentiler
 Kurulumda asistan tek tek sorar; "hayır" dersen hiçbir şey kurulmaz.
 - **Telegram bildirimi:** uzun bir iş bitince ya da asistan boşa çıkınca telefonuna kısa bir yazı gelir. Kendi botunu sen açarsın (@BotFather), anahtarı kendi terminalinde `python Yapi/bildir.py --kur` ile sen girersin; asistan anahtarı görmez. Anahtar `.gizli/` içinde kalır, yedeğe girmez. Otomatik "boşta" yazısı yalnızca Claude Code'da çalışır (oturum kancası).
+- **Açılış kancası (Claude Code):** sağlık satırı sohbet açılır açılmaz kendiliğinden gelir; asistanın hatırlamasına bağlı kalmaz.
 - **Obsidian:** `Notlar` klasörünü kasa olarak açarsan notlarını bağlantılı harita olarak görürsün.
 
 ## Gizlilik ve güvenlik
