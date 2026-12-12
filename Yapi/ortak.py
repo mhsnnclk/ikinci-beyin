@@ -14,6 +14,7 @@ YAPI = os.path.join(KOK, "Yapi")
 ARSIV = os.path.join(KOK, "Arsiv")
 OLCUM = os.path.join(YAPI, "olcum.csv")       # tarih, is, dakika
 TEKRAR = os.path.join(YAPI, "tekrar.csv")     # tarih, konu
+ONAYLAR = os.path.join(YAPI, "onay.csv")      # tarih, is, kacinci denemede onaylandi
 DURUM_JSON = os.path.join(YAPI, "durum.json")  # araclarin kendi hafizasi (zaman damgalari)
 GIT_ADAYLARI = ["git", r"C:\Program Files\Git\cmd\git.exe"]
 

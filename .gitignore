@@ -1,5 +1,6 @@
 # Araclarin bu bilgisayara ozel hafizasi (zaman damgalari)
 Yapi/durum.json
+Yapi/gecici/
 __pycache__/
 
 # Obsidian'in surekli degisen pencere duzeni

@@ -2,8 +2,8 @@
 
 Kullanim: python Yapi/erken_uyari.py     (cikis 1: KIRMIZI var)
 KIRMIZI: bugun duzeltilebilen yapisal sorun; is bekler.  SARI: egilim; is durmaz, kullaniciya soylenir.
-Gostergeler (en cok sekiz; yenisi girerse biri cikar): Yuk, Harita, Emanet, Hiz, Iletisim.
-Kendi isine ozel gosterge (ornek: kalite) eklemek icin asagiya bir islev yaz ve GOSTERGELER listesine koy.
+Gostergeler (en cok sekiz; yenisi girerse biri cikar): Yuk, Harita, Emanet, Hiz, Kalite, Iletisim.
+Kendi isine ozel gosterge eklemek icin asagiya bir islev yaz ve GOSTERGELER listesine koy.
 Tavanlar tek yerde, asagida. Kullaniciyla birlikte degisir (Notlar/Kitaplar/Yapi/Yapi.md).
 """
 import datetime
@@ -12,7 +12,7 @@ import os
 import re
 import sys
 
-from ortak import (ARSIV, KAYITLAR, KITAPLAR, KOK, NOTLAR, OLCUM, TEKRAR, csv_oku, depo_gorunurlugu, depo_onayi, dolu_satir,
+from ortak import (ARSIV, KAYITLAR, KITAPLAR, KOK, NOTLAR, OLCUM, ONAYLAR, TEKRAR, csv_oku, depo_gorunurlugu, depo_onayi, dolu_satir,
                    durum_oku, git, oku, simdi, utf8)
 
 SABIT_SATIR = 40          # AGENTS.md, dolu satir
@@ -22,6 +22,8 @@ BOLUM_KITAP = 15          # bir bolumdeki kitap sayisi
 KITAP_KIRMIZI_KB = 32
 KITAP_SARI_KB = 24
 GUNLUK_SATIR = 12         # bir gunun gunlugu, dolu satir
+DERIN_GUN = 7             # derin denetim bu kadar gunde bir
+DENEME_SARI = 3.0         # son alti isin ortalama onay denemesi bunu gecerse
 HIZ_ARTIS = 1.25          # son uc olcum onceki ucun bu kati olursa
 KAPANIS_DK = 10
 
@@ -120,7 +122,7 @@ def emanet():
     if uzak and depo_gorunurlugu() == "PUBLIC" and depo_onayi() != "acik":
         k.append("uzak depo HERKESE ACIK: notlar ve konusma dokumleri gorunur; depoyu ozel yap")
     d = durum_oku()
-    for alan, ad, gun in (("son_dokum", "sohbet dokumu", 3),):
+    for alan, ad, gun in (("son_derin", "derin denetim", DERIN_GUN), ("son_dokum", "sohbet dokumu", 3)):
         t = d.get(alan)
         if not t:
             s.append(f"{ad} hic yapilmamis")
@@ -143,6 +145,15 @@ def hiz():
     return [], s
 
 
+def kalite():
+    son = [int(x[2]) for x in csv_oku(ONAYLAR) if len(x) >= 3 and x[2].isdigit()][-6:]
+    if len(son) >= 3:
+        ort = sum(son) / len(son)
+        if ort > DENEME_SARI:
+            return [], [f"son {len(son)} is ortalama {ort:.1f}. denemede onaylandi (hedef ilk denemede; esik {DENEME_SARI:.0f})"]
+    return [], []
+
+
 def iletisim():
     sinir = (simdi() - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
     yeni = [x[1] for x in csv_oku(TEKRAR) if len(x) >= 2 and x[0] >= sinir]
@@ -151,7 +162,7 @@ def iletisim():
     return [], []
 
 
-GOSTERGELER = (("Yuk", yuk), ("Harita", harita), ("Emanet", emanet), ("Hiz", hiz), ("Iletisim", iletisim))
+GOSTERGELER = (("Yuk", yuk), ("Harita", harita), ("Emanet", emanet), ("Hiz", hiz), ("Kalite", kalite), ("Iletisim", iletisim))
 
 
 def olc():

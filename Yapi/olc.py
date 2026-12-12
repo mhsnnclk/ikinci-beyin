@@ -2,16 +2,17 @@
 
   python Yapi/olc.py basla video-22      is basladi
   python Yapi/olc.py bitir video-22      is bitti; dakikasi olcum.csv'ye yazilir
+  python Yapi/olc.py onay video-22 3     kullanici isi 3. denemede onayladi (Kalite gostergesi)
   python Yapi/olc.py tekrar "<konu>"     kullanici ayni duzeltmeyi ikinci kez soyledi
   python Yapi/olc.py goster              son olcumler
 """
 import datetime
 import sys
 
-from ortak import OLCUM, TEKRAR, csv_ekle, csv_oku, durum_oku, durum_yaz, simdi, utf8
+from ortak import OLCUM, ONAYLAR, TEKRAR, csv_ekle, csv_oku, durum_oku, durum_yaz, simdi, utf8
 
 utf8()
-if len(sys.argv) < 2 or sys.argv[1] not in ("basla", "bitir", "tekrar", "goster"):
+if len(sys.argv) < 2 or sys.argv[1] not in ("basla", "bitir", "onay", "tekrar", "goster"):
     print(__doc__)
     sys.exit(1)
 komut, ad = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
@@ -23,7 +24,14 @@ if komut == "goster":
 if not ad:
     print("ad gerekli")
     sys.exit(1)
-if komut == "tekrar":
+if komut == "onay":
+    kac = sys.argv[3] if len(sys.argv) > 3 else ""
+    if not kac.isdigit() or int(kac) < 1:
+        print("kacinci denemede onaylandigini yaz: python Yapi/olc.py onay <is> <sayi>")
+        sys.exit(1)
+    csv_ekle(ONAYLAR, [bugun, ad, kac])
+    print(f"ONAY yazildi: {ad}, {kac}. denemede")
+elif komut == "tekrar":
     csv_ekle(TEKRAR, [bugun, ad])
     print(f"TEKRAR yazildi: {ad}  (simdi ilgili kitabi ya da araci duzelt)")
 elif komut == "basla":

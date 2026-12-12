@@ -20,8 +20,9 @@ Kökte `KURULUM.md` duruyorsa yapı henüz kurulmamıştır: başka hiçbir şey
 ## Harita (kitap yalnızca işi gelince açılır)
 | İş | Önce bunu aç |
 |---|---|
-| Yapı, araç, yedek | `Notlar/Kitaplar/Yapi/Yapi.md` |
+| Yapı, araç, yardımcı, yedek, geri kurma | `Notlar/Kitaplar/Yapi/Yapi.md` |
 | Değişmeyen zemin | `Notlar/Temel.md` |
+| Bir işin kaydı | `Notlar/Kayitlar/Isler/<ad>.md` |
 | Geçmişte ne konuşuldu, neden karar verildi | `Arsiv/` ve `Notlar/Kayitlar/` içinde ara (baştan okuma) |
 
 ## Üç demir kural

@@ -3,7 +3,11 @@
 Bölüm kitabı: yapının kendisi. Şu an: [[Durum]] · Zemin: [[Temel]]
 
 ## Bu bölümün kitapları
-Şimdilik yalnızca bu kitap. Araç ya da kurulum bilgisi büyürse ayrı kitap açılır ve buraya bağlanır.
+| İş | Kitap |
+|---|---|
+| Yardımcı (alt ajan) ve model kullanmak | [[Yardimcilar]] |
+| Kurulu program, kütüphane, betik | [[Araclar]] |
+| Yedekten geri kurma | [[Geri Kurma]] |
 
 ## Dört katman
 Analoji: doktor ve hasta dosyaları. Doktor her sabah bütün dosyaları okumaz; gelen hastanın dosyasını açar.
@@ -17,8 +21,9 @@ Analoji: doktor ve hasta dosyaları. Doktor her sabah bütün dosyaları okumaz;
 - Ana harita `AGENTS.md`'dedir ve yalnızca bölümleri tutar (en çok 15 satır). Her bölümün haritası kendi bölüm kitabındadır (`<Bolum>/<Bolum>.md`).
 - Kitap: iş nasıl yapılır (yavaş büyür). Kayıt: ne yapıldı (sınırsız büyür, haritaya girmez, adıyla ya da arayarak bulunur).
 - Bir bilgi tek yerde durur; diğer yerler bağlantı verir.
-- Büyük dosyalar ve kod notların dışında durur; Obsidian kasası yalnızca `Notlar/`.
+- Büyük dosyalar, kod ve üretim hattı notların dışında, kökte kendi klasöründe durur; Obsidian kasası yalnızca `Notlar/`.
 - Her model ve uygulama aynı sayfayı okur: `CLAUDE.md` ve `GEMINI.md` yalnızca `AGENTS.md`'yi çağırır. Araçlar düz Python'dır.
+- Yeni not `Notlar/Sablonlar/` içindeki kalıptan açılır; şablonlara bağlantı verilmez.
 
 ## Ders nereye girer
 1. Kendiliğinden çalışan yere: araç, betik, denetim (en sağlamı; okunması gerekmez).
@@ -33,13 +38,21 @@ Analoji: arabanın gösterge paneli. Sormadan yanar. Araç: `Yapi/erken_uyari.py
 |---|---|---|
 | Yük | Sabit sayfa, Durum, kitap ve günlük tavanları | O an kısalt ya da böl |
 | Harita | Haritadaki her dosya yerinde mi; haritasız kitap var mı | Haritayı ya da dosyayı düzelt |
-| Emanet | Yedek gitti mi, gizli dosya yedek dışında mı, sohbet dökümü alındı mı | Yedeği al, dökümü al |
+| Emanet | Yedek gitti mi, depo özel mi, gizli dosya yedek dışında mı, sohbet dökümü ve derin denetim zamanında mı | Yedeği al, dökümü al |
 | Hız (eğilim) | Ölçülen işlerin ve kapanışın süresi | Sarı: nedeni konuşulur |
+| Kalite (eğilim) | Son altı işin kaçıncı denemede onaylandığı | Sarı: nedeni konuşulur |
 | İletişim (eğilim) | Aynı düzeltmenin ikinci kez söylendiği yerler | Sarı: kitap düzeltilir |
 
 - Kırmızı: bugün düzeltilebilen yapısal sorun; iş bekler. Sarı: eğilim; iş durmaz, kullanıcıya söylenir.
 - En çok sekiz gösterge. Yenisi girerse biri çıkar. Her gösterge gerçekten yaşanmış bir sorunu ölçer.
 - Tavanlar ve eşikler `erken_uyari.py`'nin başında, tek yerde. İlk haftalarda gerçek rakamlarla ayarlanır.
+
+## Günlük, karar, ölçüm
+- Günlük (`Notlar/Kayitlar/Gunluk/<tarih>.md`): günde en çok 12 satır; yalnızca biten iş ve açık kalan. Hikâye arşivde.
+- İş kaydı (`Notlar/Kayitlar/Isler/<ad>.md`): bir işin durumu, güncel sürümü ve ayrıntısı tek notta.
+- Süre: `python Yapi/olc.py basla <tür>-<no>` ve `bitir <tür>-<no>` (örnek: `teklif-12`).
+- Onay: kullanıcı bir işi onaylayınca `python Yapi/olc.py onay <tür>-<no> <kaçıncı deneme>`. Hedef ilk denemede onay.
+- Derin denetim haftada bir: `python Yapi/kapanis.py --derin` (`Yapi/derin.py`). Gecikirse Emanet sarı yanar.
 
 ## Bildirim (isteğe bağlı eklenti)
 Durum: kurulu değil
@@ -47,8 +60,12 @@ Durum: kurulu değil
 - "GONDERILEMEDI" yazarsa kullanıcıya söylenir; "haber verdim" denmez. Bildirim işi asla durdurmaz.
 - Kurulum ve anahtar kullanıcının işidir: `python Yapi/bildir.py --kur`. Anahtar `.gizli/` içinde durur, yedeğe girmez.
 
-## Günlük, karar, ölçüm, yedek
-- Günlük (`Notlar/Kayitlar/Gunluk/<tarih>.md`): günde en çok 12 satır; yalnızca biten iş ve açık kalan. Hikâye arşivde.
-- Ölçüm: `python Yapi/olc.py basla <iş>-<no>` ve `bitir <iş>-<no>`; kayıt `Yapi/olcum.csv`. Aynı türdeki işler aynı ön adla yazılır (örnek: `yazi-12`).
-- Yedek: `python Yapi/yedek.py "<mesaj>"`. Depo özeldir; "GITMEDI" yazarsa "yedeklendi" denmez.
-- Arşiv: `Arsiv/Sohbetler/` konuşmaların dökümüdür. Okunmaz; içinde aranır.
+## Yedek
+- Depo özeldir; asla herkese açık yapılmaz. `yedek.py` "GITMEDI" ya da "GONDERILMEDI" yazarsa "yedeklendi" denmez.
+- Yedeğe girmeyen büyük dosyaların ikinci kopyası kullanıcıdadır; liste [[Geri Kurma]]'da güncel tutulur.
+- Yeni araç ya da program eklenince [[Araclar]] ve [[Geri Kurma]] o an güncellenir; kurulan söylenir.
+- Yedekte olmayan dosya sorulmadan silinmez.
+
+## Karar katmanları (geri dönüş)
+Bir şey tutmadığında sorulur: sorun hangi katmanda? Oraya dönülür; üstü yerinde kalır. Üst katman cevaplanmadan alt katman konuşulmaz.
+- Yön tümden yanlışsa: [[Temel]]. İş yanlış yapılıyorsa: o işin bölüm kitabı. Tek bir iş kötü çıktıysa: o işin kaydı.

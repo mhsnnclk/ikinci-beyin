@@ -20,6 +20,7 @@ Konuşma dili: kullanıcının sana yazdığı dil.
 - 5. cevaptaki her iş için bir bölüm aç: `Notlar/Kitaplar/<Bolum>/<Bolum>.md` (klasör ve dosya adı aynı, Türkçe karaktersiz, boşluksuz).
   İçine şunu yaz: bu iş nedir (bir cümle) ve "Bu bölümün kitapları" başlığı. Sıfırdan başlıyorsan başlığın altı boş kalır: kitap iş yapıldıkça dolar, şimdiden kural uydurma. Taşıma varsa kitaplar 3. adımda taşınan içerikle açılır ve bu başlığın altına `[[Kitap adı]]` olarak bağlanır.
 - Her bölümü `AGENTS.md`'deki haritaya bir satır olarak ekle.
+- Yeni kitap `Notlar/Sablonlar/Kitap Sablonu.md`, yeni iş kaydı `Notlar/Sablonlar/Kayit Sablonu.md` kalıbından açılır (kayıtlar `Notlar/Kayitlar/Isler/` içine).
 - `Notlar/Durum.md`: "Odak" ve "Sıradaki" başlıklarına ilk adımı yaz.
 
 ## 3. Taşıma (yalnızca 7. cevap "taşınacak proje var" ise)
@@ -52,7 +53,7 @@ Evet derse:
    - Bu klasörde KENDİ terminalinde çalıştır: `python Yapi/bildir.py --kur` (anahtarı oraya yapıştırır; ekranda görünmez).
 2. Kullanıcı "tamam" deyince dene: `python Yapi/bildir.py --durum`, sonra `python Yapi/bildir.py "Deneme"`. "GONDERILEMEDI" yazarsa aynen aktar.
 3. `Notlar/Kitaplar/Yapi/Yapi.md`'deki "Bildirim" bölümünde "Durum: kurulu değil" satırını "Durum: kurulu" yap.
-4. Kullanıcı Claude Code kullanıyorsa sor: "Her cevabımın sonunda, çalışan iş kalmadıysa 'boşta' yazısı da gelsin mi?" Evet derse `Yapi/eklenti/claude-bosta-kancasi.json` içeriğini `.claude/settings.json` dosyasına ekle (dosya yoksa oluştur, varsa içindekileri koruyarak birleştir). macOS ve Linux'ta komuttaki `python` yerine `python3` gerekebilir. Başka uygulamada bu otomatik yazı yoktur; bunu söyle.
+4. Kullanıcı Claude Code kullanıyorsa sor: "Her cevabımın sonunda, çalışan iş kalmadıysa 'boşta' yazısı da gelsin mi?" Evet derse `Yapi/eklenti/claude-bosta-kancasi.json` içeriğini (üç kanca: boşta yazısı ve çalışan yardımcıların işaretleri) `.claude/settings.json` dosyasına ekle (dosya yoksa oluştur, varsa içindekileri koruyarak birleştir). macOS ve Linux'ta komuttaki `python` yerine `python3` gerekebilir. Başka uygulamada bu otomatik yazı yoktur; bunu söyle.
 Asla: anahtarı sorma, bir dosyaya ya da nota yazma, `.gizli/` içini okuma.
 
 ### Obsidian (notları harita olarak görmek)
@@ -63,4 +64,6 @@ Sor: "Notları Obsidian'da bağlantılı harita olarak görmek ister misin?" Eve
 - Depo henüz yoksa kullanıcıya sor; isterse: `git init -b main`, sonra `gh repo create <ad> --private --source . --remote origin`.
 - `python Yapi/yedek.py "Kurulum"`. Araç, depo herkese açıksa ya da özel olduğunu doğrulayamazsa GÖNDERMEZ ve ne yapılacağını yazar. Bu durumda yazdığını kullanıcıya aynen aktar; yedek yerelde kalır, iş durmaz.
 - `Yapi/depo.onay` dosyasını yalnızca kullanıcı yazar; sen yazma, onun yerine karar verme.
+- `Notlar/Kitaplar/Yapi/Geri Kurma.md`: depo adresini ve yedeğe girmeyen klasörleri (taşımada `.gitignore`'a eklediklerin) yaz.
+- Uygulaman yardımcı (alt ajan) çalıştırabiliyorsa `Notlar/Kitaplar/Yapi/Yardimcilar.md`'deki tabloyu kullandığın modellerin adlarıyla doldur.
 - Kullanıcıya üç satırla anlat: her sohbet "selam" ile açılır, "görüşürüz" ile kapanır; sağlık satırı her açılışta gelir; kırmızı varsa önce o düzelir.

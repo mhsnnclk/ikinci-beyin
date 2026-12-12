@@ -61,10 +61,13 @@ Notlar/            Obsidian kasası olarak açılabilir
   Durum.md         şu an neredeyiz
   Temel.md         değişmeyen zemin
   Kitaplar/        her iş bir bölüm, her bölümün kitapları
-  Kayitlar/        günlük (günde en çok 12 satır) ve karar günlüğü
+    Yapi/          hazır gelir: yapı, yardımcılar, araçlar, geri kurma
+  Kayitlar/        günlük (günde en çok 12 satır), karar günlüğü, iş kayıtları
+  Sablonlar/       yeni kitap ve yeni kayıt kalıpları
 Arsiv/Sohbetler/   konuşmaların dökümü (okunmaz, aranır)
-Yapi/              araçlar: açılış, kapanış, erken uyarı, ölçüm, yedek, sohbet dökümü
+Yapi/              araçlar: açılış, kapanış, erken uyarı, derin denetim, ölçüm, yedek, sohbet dökümü, bildirim
 ```
+Senin işine özel bölümler (örneğin "Teklif", "Yazi", "Kod") kurulumda açılır. Büyük dosyalar, kod ve üretim hattı notların dışında, kökte kendi klasöründe durur.
 
 ## Komutlar
 Asistan kendisi çalıştırır; elle de çalışır.
@@ -75,14 +78,16 @@ Asistan kendisi çalıştırır; elle de çalışır.
 | `python Yapi/kapanis.py` | Sohbet dökümü, sağlık, kapanış adımları |
 | `python Yapi/erken_uyari.py` | Yalnızca göstergeler |
 | `python Yapi/olc.py basla <iş>` · `bitir <iş>` | Bir işin süresini ölçer |
+| `python Yapi/olc.py onay <iş> <N>` | İşin kaçıncı denemede onaylandığını kaydeder (Kalite göstergesi) |
 | `python Yapi/olc.py tekrar "<konu>"` | Aynı düzeltmeyi ikinci kez söylediğinde kaydeder |
+| `python Yapi/kapanis.py --derin` | Haftada bir: kırık dosya atfı, büyük dosya, gizli bilgi izi, depo görünürlüğü |
 | `python Yapi/yedek.py "<mesaj>"` | Kaydeder, gizli bilgi izine bakar, depoya gönderir |
 | `python Yapi/bildir.py "<yazı>"` | Telegram'a yazı gönderir (eklenti kuruluysa) |
 
 ## Bilmen gerekenler
 - Tavanlar (40 satır, 20 satır, 32 KB) başlangıç değeridir; `Yapi/erken_uyari.py`'nin başında durur, kendi işine göre ayarlarsın.
 - Sohbet dökümü şimdilik yalnızca Claude Code konuşmalarını alır. Başka uygulamanın kayıt yeri `Yapi/sohbet_dok.py` içindeki listeye eklenir.
-- Kendi işine özel gösterge (örneğin kalite) eklemek için `erken_uyari.py`'ye bir işlev yazman yeter. En çok sekiz gösterge: fazlasına kimse bakmaz.
+- Altı gösterge hazır gelir: Yük, Harita, Emanet, Hız, Kalite, İletişim. Kendi işine özel gösterge eklemek için `erken_uyari.py`'ye, özel denetim için `derin.py`'ye bir işlev yazman yeter. En çok sekiz gösterge: fazlasına kimse bakmaz.
 - Asistana söylediğin her şey kural olmaz. Düzeltme o işe uygulanır; aynı şey ikinci kez yaşanırsa kitaba girer.
 
 ## Denenme durumu

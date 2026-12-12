@@ -4,6 +4,7 @@
   python Yapi/bildir.py "<yazi>"       yazi gonderir (ornek: "Is bitti: haftalik rapor")
   python Yapi/bildir.py --bosta        "<asistan> bosta" yazisi; arka planda is suruyorsa gondermez (oturum kancasi icin)
   python Yapi/bildir.py --durum        kurulu mu, soyler (anahtari gostermez)
+  python Yapi/bildir.py --yardimci basla|bitir|temizle|say    calisan yardimcilarin isaretleri (oturum kancalari icin)
 
 Anahtar .gizli/telegram.json icinde durur; .gizli/ yedege girmez (.gitignore). Asistan anahtari sormaz, yazmaz, okumaz.
 Kurulu degilse ya da gonderemezse "GONDERILEMEDI" yazar ve cikis kodu 0'dir: bildirim calismayi asla durdurmaz.
@@ -13,13 +14,16 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
-from ortak import KOK, oku, utf8
+from ortak import KOK, YAPI, oku, utf8
 
 GIZLI = os.path.join(KOK, ".gizli")
 AYAR = os.path.join(GIZLI, "telegram.json")
+CALISAN = os.path.join(YAPI, "gecici", "calisan")  # her calisan yardimci icin bir isaret dosyasi
+ISARET_OMRU = 3 * 3600  # bundan eski isaret kalinti sayilir, engellemez
 
 
 def ayar_oku():
@@ -59,18 +63,54 @@ def asistan_adi():
     return m.group(1).strip() if m else "Asistan"
 
 
-def bosta():
-    # Oturum kancasi (ornek: Claude Code "Stop") calisma bilgisini stdin'den JSON olarak verir.
+def stdin_json():
     try:
         if not sys.stdin.isatty():
             girdi = sys.stdin.read()
-            if girdi.strip():
-                suren = [i for i in (json.loads(girdi).get("background_tasks") or []) if isinstance(i, dict) and i.get("status") == "running"]
-                if suren:
-                    print(f"BILDIRIM: {len(suren)} arka plan isi suruyor, 'bosta' gonderilmedi")
-                    return
+            return json.loads(girdi) if girdi.strip() else {}
     except Exception:
         pass
+    return {}
+
+
+def calisan_yardimcilar():
+    if not os.path.isdir(CALISAN):
+        return []
+    sinir = time.time() - ISARET_OMRU
+    return [a for a in os.listdir(CALISAN) if a.endswith(".isaret") and os.path.getmtime(os.path.join(CALISAN, a)) > sinir]
+
+
+def yardimci(olay):
+    os.makedirs(CALISAN, exist_ok=True)
+    if olay == "say":
+        print(f"ISARET: {len(calisan_yardimcilar())} calisan yardimci")
+        return
+    if olay == "temizle":
+        for a in os.listdir(CALISAN):
+            if a.endswith(".isaret"):
+                os.remove(os.path.join(CALISAN, a))
+        print("ISARET: temizlendi")
+        return
+    kimlik = re.sub(r"[^A-Za-z0-9_-]", "", str(stdin_json().get("agent_id") or ""))
+    if not kimlik:
+        return
+    dosya = os.path.join(CALISAN, kimlik + ".isaret")
+    if olay == "basla":
+        with open(dosya, "w", encoding="utf-8") as f:
+            f.write(str(int(time.time())))
+    elif os.path.isfile(dosya):
+        os.remove(dosya)
+
+
+def bosta():
+    # Oturum kancasi (ornek: Claude Code "Stop") calisma bilgisini stdin'den JSON olarak verir.
+    suren = [i for i in (stdin_json().get("background_tasks") or []) if isinstance(i, dict) and i.get("status") == "running"]
+    if suren:
+        print(f"BILDIRIM: {len(suren)} arka plan isi suruyor, 'bosta' gonderilmedi")
+        return
+    if calisan_yardimcilar():
+        print(f"BILDIRIM: {len(calisan_yardimcilar())} yardimci calisiyor, 'bosta' gonderilmedi")
+        return
     if not all(ayar_oku()):
         return  # kurulu degilse sessiz
     gonder(f"{asistan_adi()} boşta")
@@ -116,6 +156,8 @@ if __name__ == "__main__":
         kur()
     elif arg[0] == "--bosta":
         bosta()
+    elif arg[0] == "--yardimci" and len(arg) > 1 and arg[1] in ("basla", "bitir", "temizle", "say"):
+        yardimci(arg[1])
     elif arg[0] == "--durum":
         print("BILDIRIM: kurulu" if all(ayar_oku()) else "BILDIRIM: kurulu degil")
     else:
