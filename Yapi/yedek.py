@@ -8,6 +8,7 @@ dogrulanamiyorsa GONDERMEZ (notlar ve konusma dokumleri kisiseldir). Push gitmez
 import datetime
 import os
 import re
+import subprocess
 import sys
 
 from ortak import KOK, OLCUM, csv_ekle, depo_gorunurlugu, depo_onayi, durum_oku, durum_yaz, git, simdi, utf8
@@ -43,6 +44,9 @@ if buyuk:
     print(f"YEDEK: DURDU. {BUYUK_MB} MB'den buyuk dosya yedege girmek uzere: " + "; ".join(buyuk[:5]) +
           "\nBuyuk dosyayi .gitignore'a ekle (ikinci kopyasini baska yerde tut) ya da kullaniciya sor.")
     sys.exit(1)
+if not os.environ.get("YAPI_SINAMA") and any(re.fullmatch(r"Yapi/[^/]+\.py", y) for y in bekleyen.splitlines()):
+    s = subprocess.run([sys.executable, os.path.join(KOK, "Yapi", "sinama.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((s.stdout or s.stderr).strip() + ("\nYapi araci BOZUK: yedek yine alinir, ama once araci onar." if s.returncode else ""))
 if bekleyen:
     kod, cikti = git("commit", "-m", arg[0])
     if kod != 0:

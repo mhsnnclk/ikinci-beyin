@@ -9,7 +9,8 @@ Düz Python, ek kurulum yok; her model ve uygulama aynı komutu çalıştırır.
 | `python Yapi/acilis.py` | Sağlık satırı (Erken Uyarı) ve Durum |
 | `python Yapi/erken_uyari.py` | Yalnızca göstergeler; kırmızı varsa çıkış 1 |
 | `python Yapi/olc.py basla\|bitir <iş>` · `onay <iş> <N>` · `tekrar "<konu>"` | Süre, kaçıncı denemede onay, ikinci kez söylenen düzeltme |
-| `python Yapi/yedek.py "<mesaj>"` | Kaydeder; gizli bilgi izine, büyük dosyaya ve deponun özel olduğuna bakar; gönderir |
+| `python Yapi/yedek.py "<mesaj>"` | Kaydeder; gizli bilgi izine, büyük dosyaya ve deponun özel olduğuna bakar; gönderir. Yapı aracı değiştiyse önce `sinama.py` çalışır |
+| `python Yapi/sinama.py` | Yapı araçlarını geçici bir kopyada baştan sona dener; asıl dosyalara dokunmaz |
 | `python Yapi/aski.py ekle "<konu>"` · `liste` · `kapat <no> ...` · `tarih <no> <gün>` | Askı defteri: fark edilen ama o an çözülmeyenler |
 | `python Yapi/pano.py` (`--kisa`) | Mesaj sonu panosu: askıdakiler ve yapılacaklar |
 | `python Yapi/sohbet_dok.py` | Konuşmaların dökümü `Arsiv/Sohbetler/` içine (kapanış kendisi çağırır) |
