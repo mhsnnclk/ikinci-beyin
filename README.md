@@ -41,6 +41,11 @@ Bundan sonra her sohbet "selam" ile açılır, "görüşürüz" ile kapanır.
 - **Sıfırdan:** kurulum soruları yeter; kitaplar iş yapıldıkça dolar.
 - **Var olan projeyi taşımak:** kurulumda "taşınacak projem var" de. Asistan eski klasörü yalnızca okur, saydığını ve planını sana gösterir, onayınla KOPYALAR. Eski klasörün olduğu gibi kalır; yeni yapıdan işler sorunsuz çıkınca ne yapacağına sen karar verirsin. **Taşımadan önce eski projenin ayrı bir yedeğini al.**
 
+## İsteğe bağlı eklentiler
+Kurulumda asistan tek tek sorar; "hayır" dersen hiçbir şey kurulmaz.
+- **Telegram bildirimi:** uzun bir iş bitince ya da asistan boşa çıkınca telefonuna kısa bir yazı gelir. Kendi botunu sen açarsın (@BotFather), anahtarı kendi terminalinde `python Yapi/bildir.py --kur` ile sen girersin; asistan anahtarı görmez. Anahtar `.gizli/` içinde kalır, yedeğe girmez. Otomatik "boşta" yazısı yalnızca Claude Code'da çalışır (oturum kancası).
+- **Obsidian:** `Notlar` klasörünü kasa olarak açarsan notlarını bağlantılı harita olarak görürsün.
+
 ## Gizlilik ve güvenlik
 - Bu klasör konuşmalarının dökümünü (`Arsiv/Sohbetler/`) ve kişisel notlarını tutar. **Kendi depon özel olmalı.**
 - `Yapi/yedek.py` şu durumlarda hiçbir şey göndermez ve nedenini yazar: depo herkese açıksa; özel olduğu doğrulanamıyorsa (`gh` yok ya da giriş yapılmamış); değişikliklerde bilinen anahtar biçimlerinden biri görünüyorsa; 50 MB üstü dosya varsa.
@@ -72,6 +77,7 @@ Asistan kendisi çalıştırır; elle de çalışır.
 | `python Yapi/olc.py basla <iş>` · `bitir <iş>` | Bir işin süresini ölçer |
 | `python Yapi/olc.py tekrar "<konu>"` | Aynı düzeltmeyi ikinci kez söylediğinde kaydeder |
 | `python Yapi/yedek.py "<mesaj>"` | Kaydeder, gizli bilgi izine bakar, depoya gönderir |
+| `python Yapi/bildir.py "<yazı>"` | Telegram'a yazı gönderir (eklenti kuruluysa) |
 
 ## Bilmen gerekenler
 - Tavanlar (40 satır, 20 satır, 32 KB) başlangıç değeridir; `Yapi/erken_uyari.py`'nin başında durur, kendi işine göre ayarlarsın.

@@ -41,6 +41,12 @@ Analoji: arabanın gösterge paneli. Sormadan yanar. Araç: `Yapi/erken_uyari.py
 - En çok sekiz gösterge. Yenisi girerse biri çıkar. Her gösterge gerçekten yaşanmış bir sorunu ölçer.
 - Tavanlar ve eşikler `erken_uyari.py`'nin başında, tek yerde. İlk haftalarda gerçek rakamlarla ayarlanır.
 
+## Bildirim (isteğe bağlı eklenti)
+Durum: kurulu değil
+- Kuruluysa: uzun bir iş bitince `python Yapi/bildir.py "<kısa yazı>"`. Yalnızca yazı gider; dosya, gizli bilgi ve müşteri verisi gitmez.
+- "GONDERILEMEDI" yazarsa kullanıcıya söylenir; "haber verdim" denmez. Bildirim işi asla durdurmaz.
+- Kurulum ve anahtar kullanıcının işidir: `python Yapi/bildir.py --kur`. Anahtar `.gizli/` içinde durur, yedeğe girmez.
+
 ## Günlük, karar, ölçüm, yedek
 - Günlük (`Notlar/Kayitlar/Gunluk/<tarih>.md`): günde en çok 12 satır; yalnızca biten iş ve açık kalan. Hikâye arşivde.
 - Ölçüm: `python Yapi/olc.py basla <iş>-<no>` ve `bitir <iş>-<no>`; kayıt `Yapi/olcum.csv`. Aynı türdeki işler aynı ön adla yazılır (örnek: `yazi-12`).

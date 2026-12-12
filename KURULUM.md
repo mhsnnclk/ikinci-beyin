@@ -43,7 +43,22 @@ Analoji: yeni eve taşınmak. Eski ev boşaltılmaz; eşyalar kopyalanır, yeni 
 - `AGENTS.md`'deki "Kökte `KURULUM.md` duruyorsa..." satırını sil.
 - Bu dosyayı (`KURULUM.md`) sil.
 
-## 6. Yedek (kullanıcıya anlat, sonra yap)
+## 6. İsteğe bağlı eklentiler (tek tek sor; "hayır" denirse hiçbir şey kurma)
+### Telegram bildirimi
+Sor: "İş bitince ve ben boşa çıkınca telefonuna Telegram'dan kısa bir yazı göndermemi ister misin? Kendi botun olur, yalnızca sana yazar."
+Evet derse:
+1. Kullanıcıya söyle (bunları o yapar; anahtarı sana yazmasın, sen de isteme):
+   - Telegram'da @BotFather'a `/newbot` yaz, verdiği anahtarı kopyala, kendi botunun sohbetine "selam" yaz.
+   - Bu klasörde KENDİ terminalinde çalıştır: `python Yapi/bildir.py --kur` (anahtarı oraya yapıştırır; ekranda görünmez).
+2. Kullanıcı "tamam" deyince dene: `python Yapi/bildir.py --durum`, sonra `python Yapi/bildir.py "Deneme"`. "GONDERILEMEDI" yazarsa aynen aktar.
+3. `Notlar/Kitaplar/Yapi/Yapi.md`'deki "Bildirim" bölümünde "Durum: kurulu değil" satırını "Durum: kurulu" yap.
+4. Kullanıcı Claude Code kullanıyorsa sor: "Her cevabımın sonunda, çalışan iş kalmadıysa 'boşta' yazısı da gelsin mi?" Evet derse `Yapi/eklenti/claude-bosta-kancasi.json` içeriğini `.claude/settings.json` dosyasına ekle (dosya yoksa oluştur, varsa içindekileri koruyarak birleştir). macOS ve Linux'ta komuttaki `python` yerine `python3` gerekebilir. Başka uygulamada bu otomatik yazı yoktur; bunu söyle.
+Asla: anahtarı sorma, bir dosyaya ya da nota yazma, `.gizli/` içini okuma.
+
+### Obsidian (notları harita olarak görmek)
+Sor: "Notları Obsidian'da bağlantılı harita olarak görmek ister misin?" Evet derse söyle: Obsidian'da kasa olarak bu klasörün içindeki `Notlar` klasörünü aç (kökü değil; büyük dosyalar haritayı yavaşlatır). Sen bir şey kurma.
+
+## 7. Yedek (kullanıcıya anlat, sonra yap)
 - Açıkça söyle: bu klasör konuşmaların dökümünü ve kişisel notları tutar; yedek deposu ÖZEL (Private) olmalı.
 - Depo henüz yoksa kullanıcıya sor; isterse: `git init -b main`, sonra `gh repo create <ad> --private --source . --remote origin`.
 - `python Yapi/yedek.py "Kurulum"`. Araç, depo herkese açıksa ya da özel olduğunu doğrulayamazsa GÖNDERMEZ ve ne yapılacağını yazar. Bu durumda yazdığını kullanıcıya aynen aktar; yedek yerelde kalır, iş durmaz.
