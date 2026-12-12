@@ -106,7 +106,11 @@ def emanet():
         if kod != 0:
             k.append("yedek hic gonderilmemis (git push)")
         elif ileri.strip() not in ("", "0"):
-            k.append(f"{ileri.strip()} kayit GitHub'a gitmemis: python Yapi/yedek.py \"...\"")
+            if depo_gorunurlugu() is None and depo_onayi() not in ("ozel", "acik"):
+                k.append(f"{ileri.strip()} kayit gonderilemiyor: deponun OZEL oldugu dogrulanamadi. KULLANICININ isi: "
+                         "'gh auth login' ya da depo sayfasinda Private yazdigini gorup Yapi/depo.onay dosyasina 'ozel' yazmak")
+            else:
+                k.append(f"{ileri.strip()} kayit GitHub'a gitmemis: python Yapi/yedek.py \"...\"")
     _, kirli = git("status", "--porcelain")
     if kirli:
         s.append(f"yedeklenmemis {len(kirli.splitlines())} degisiklik (is bitince yedek.py)")
